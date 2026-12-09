@@ -48,6 +48,14 @@ collections:
     output: true
 future: true # also build and show blog posts with a publication date in the future
 
+feed:
+  blog: true # generate feed for the blog section
+  news: false # generate feed for the news section
+  # RSS/Atom feed settings, used in templates in feeds/
+  logo: assets/img/ro-crate.svg
+  icon: assets/img/favicon.ico
+  posts_limit: 100
+
 defaults:
   # Define here page metadata attributes for all pages at once or on specific directories. More information: https://jekyllrb.com/docs/configuration/front-matter-defaults/
   - scope:
