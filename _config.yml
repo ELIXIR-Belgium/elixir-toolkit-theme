@@ -48,6 +48,7 @@ collections:
     output: true
 future: true # also build and show blog posts with a publication date in the future
 
+# RSS / Atom feeds
 feed:
   blog: true # generate feed for the blog section
   news: false # generate feed for the news section
