@@ -6,6 +6,14 @@
 {%- if page.url == post.url %}{%- assign open_year = post.date | date: '%Y' %}{%- endif %}
 {%- endfor %}
 <ul id="sidebar-list-lvl-0" class="list-unstyled mb-4{%- unless sidebar.title or sidebar.version %} pt-2{%- endunless %}">
+    {%- if site.feed.blog -%}
+    {%- assign feed_blog_url = "/feed/blog.xml" | absolute_url -%}
+    <li class="d-flex align-items-center">
+        <a class="text-start w-100" href="{{ feed_blog_url }}">
+            <i class="icon-rss sidebar-icon" aria-hidden="true"></i><span class="sidebar-link-text">RSS feed</span>
+        </a>
+    </li>
+    {%- endif -%}
     {%- for year in blog_years %}
     {%- assign year_open = false %}
     {%- if year.name == open_year %}{%- assign year_open = true %}{%- endif %}
