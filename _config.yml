@@ -48,6 +48,7 @@ collections:
     output: true
 future: true # also build and show blog posts with a publication date in the future
 
+
 defaults:
   # Define here page metadata attributes for all pages at once or on specific directories. More information: https://jekyllrb.com/docs/configuration/front-matter-defaults/
   - scope:
