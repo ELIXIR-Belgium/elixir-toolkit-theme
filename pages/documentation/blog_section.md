@@ -46,7 +46,7 @@ sidebar: blog
 toc: false
 ---
 
-{% include blog_posts.html %}
+{% include blog-posts.html %}
 ```
 {% endraw %}
 
@@ -69,13 +69,13 @@ To show the most recent posts on another page, for example the homepage, include
 
 {% raw %}
 ```liquid
-{% include blog_posts.html limit=3 caption=true %}
+{% include blog-posts.html limit=3 caption=true %}
 ```
 {% endraw %}
 
 This renders as:
 
-{% include blog_posts.html limit=3 caption=true %}
+{% include blog-posts.html limit=3 caption=true %}
 
 | Parameter | Description |
 |---|---|
@@ -87,13 +87,13 @@ To show only the latest post, without a link to the overview page, use:
 
 {% raw %}
 ```liquid
-{% include blog_posts.html limit=1 %}
+{% include blog-posts.html limit=1 %}
 ```
 {% endraw %}
 
 This renders as:
 
-{% include blog_posts.html limit=1 %}
+{% include blog-posts.html limit=1 %}
 
 ## Creating a post
 
