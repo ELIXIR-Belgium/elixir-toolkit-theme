@@ -149,5 +149,7 @@
     <!-- End Matomo Code -->
     {%- endif %}
     <!-- RSS/Atom feeds -->
-    <link type="application/atom+xml" rel="alternate" href="{{ site.url }}{{ site.baseurl }}/feed/blog.xml" title="{{ site.title }} | Blog">
+    {%- if site.blog and site.blog.size > 0 %}
+    <link type="application/atom+xml" rel="alternate" href="{{ '/feed/blog.xml' | absolute_url }}" title="{{ site.title }} | Blog">
+    {%- endif %}
 </head>
