@@ -1,10 +1,9 @@
 
 <p class="mb-0">
-  {%- if include.contributors_list %}
+  {%- assign name_list = include.contributors_list | default: nil | compact %}
+  {%- if name_list.size > 0 %}
   {%- unless include.sort == false %}
-  {%- assign name_list = include.contributors_list | sort %}
-  {%- else %}
-  {%- assign name_list = include.contributors_list %}
+  {%- assign name_list = name_list | sort %}
   {%- endunless %}
   {{ name_list | join: ", " }},
   {%- endif %}
