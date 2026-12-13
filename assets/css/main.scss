@@ -1805,6 +1805,18 @@ a.info-collapse[aria-expanded="true"]:not(:has(~ a.info-collapse))+.show {
     background-size: cover;
 }
 
+// Flag placed inline next to text: sized and centred on the text
+.fi.fi-inline {
+    width: 1.0667em;
+    height: .8em;
+    line-height: 0;
+    vertical-align: -.06em;
+
+    &::before {
+        content: none;
+    }
+}
+
 /*-----Section navigation tiles-----*/
 .navigation-tile-filter {
     .input-group {

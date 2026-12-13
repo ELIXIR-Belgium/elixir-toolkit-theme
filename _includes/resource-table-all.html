@@ -91,7 +91,7 @@
                                         {{ inst.name }}
                                         {%- assign inst_country_code = inst.country_code | strip %}
                                         {%- if inst_country_code != "" %}
-                                            <span class="fi ms-2 shadow-sm fi-{{ inst.country_code | downcase }}"></span>
+                                            <span class="fi fi-inline ms-2 shadow-sm fi-{{ inst.country_code | downcase }}"></span>
                                         {%- endif %}
                                     </a>
                                 </li>
@@ -179,9 +179,9 @@
             {%- for tool in tool_matches %}
             <tr>
                 {% if tool.url %}
-                <td><a href="{{tool.url}}">{{tool.name}}</a><a href="{{country_page.url | relative_url }}" data-bs-toggle="tooltip" title="{{country_page.title}}"><span class="fi ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
+                <td><a href="{{tool.url}}">{{tool.name}}</a><a href="{{country_page.url | relative_url }}" data-bs-toggle="tooltip" title="{{country_page.title}}"><span class="fi fi-inline ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
                 {%- else %}
-                <td>{{tool.name}}<a href="{{country_page.url}}"><span class="fi ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
+                <td>{{tool.name}}<a href="{{country_page.url}}"><span class="fi fi-inline ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
                 {%- endif %}
                 <td>{{tool.description | markdownify }}
                     {%- if tool.instance_of or tool.how_to_access %}
