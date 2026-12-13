@@ -1423,8 +1423,10 @@ footer {
     width: 50px;
 }
 
+// 36px keeps the 4:3 height on a whole pixel (27px); 35px gave 26.25px,
+// which left a light line under the flag
 .supported-by-flag .ratio {
-    width: 35px;
+    width: 36px;
 }
 
 /*-----News-----*/
