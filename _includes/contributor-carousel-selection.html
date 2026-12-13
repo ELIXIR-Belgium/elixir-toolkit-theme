@@ -18,8 +18,9 @@
 {%- endfor %}
 {%- else %}
 {%- for page in site.pages %}
-{%- if page.contributors and page.search_exclude != true and page.contributors.size != 0 %}
-{%- assign pagecontr = page.contributors | join: ", " %}
+{%- assign page_contributors = page.contributors | default: nil | compact %}
+{%- if page_contributors.size > 0 and page.search_exclude != true %}
+{%- assign pagecontr = page_contributors | join: ", " %}
 {%- if allcontrstr %}
 {%- assign allcontrstr = allcontrstr | append: ", " | append: pagecontr %}
 {%- else %}
@@ -39,7 +40,7 @@
 {%- unless include.sort == false %}
 {%- assign allcontributors = allcontributors | sort %}
 {%- endunless %}
-{%- unless allcontributors.size == 0 %}
+{%- if allcontributors.size > 0 %}
 <div class="position-relative">
 <div id="contributors-carousel-{{carousel_counter}}" class="carousel carousel-dark slide my-4" data-ride="carousel" data-bs-interval="7000">
     <div class="carousel-inner">
@@ -71,4 +72,4 @@
     </button>
 </div>
 </div>
-{%- endunless %}
+{%- endif %}

@@ -4,13 +4,15 @@
 {%- assign has_editors = false -%}
 {%- assign has_supported_by = false -%}
 {%- assign has_citations = false -%}
-{%- assign supported_by = page.supported_by -%}
-{%- if supported_by == nil -%}{%- assign supported_by = page.affiliations -%}{%- endif -%}
+{%- assign page_contributors = page.contributors | default: nil | compact -%}
+{%- assign page_coordinators = page.coordinators | default: nil | compact -%}
+{%- assign page_editors = page.editors | default: nil | compact -%}
+{%- assign supported_by = page.supported_by | default: nil | compact -%}
 
-{%- if page.contributors and page.contributors.size > 0 -%}{%- assign has_contributors = true -%}{%- endif -%}
-{%- if page.coordinators and page.coordinators.size > 0 -%}{%- assign has_coordinators = true -%}{%- endif -%}
-{%- if page.editors and page.editors.size > 0 -%}{%- assign has_editors = true -%}{%- endif -%}
-{%- if supported_by and supported_by.size > 0 -%}{%- assign has_supported_by = true -%}{%- endif -%}
+{%- if page_contributors.size > 0 -%}{%- assign has_contributors = true -%}{%- endif -%}
+{%- if page_coordinators.size > 0 -%}{%- assign has_coordinators = true -%}{%- endif -%}
+{%- if page_editors.size > 0 -%}{%- assign has_editors = true -%}{%- endif -%}
+{%- if supported_by.size > 0 -%}{%- assign has_supported_by = true -%}{%- endif -%}
 {%- if page.page_citation -%}{%- assign has_citations = true -%}{%- endif -%}
 
 {% if has_contributors or has_coordinators or has_editors or has_supported_by or has_citations %}
@@ -62,33 +64,31 @@
     <div class="tab-content" id="nav-creditsContent">
         {%- if has_contributors %}
         <div class="tab-pane {% if first_tab == 'contributors' %}show active{% endif %}" id="credits-contributors" role="tabpanel">
-            {% include contributor-minitiles-page.html contributors_list=page.contributors sort=site.theme_variables.page_metadata.contributors_sort %}
+            {% include contributor-minitiles-page.html contributors_list=page_contributors sort=site.theme_variables.page_metadata.contributors_sort %}
         </div>
         {%- endif %}
         {%- if has_coordinators %}
         <div class="tab-pane {% if first_tab == 'coordinators' %}show active{% endif %}" id="credits-coordinators" role="tabpanel">
             <div class="coordinators">
-                {% include contributor-minitiles-page.html contributors_list=page.coordinators sort=site.theme_variables.page_metadata.coordinators_sort %}
+                {% include contributor-minitiles-page.html contributors_list=page_coordinators sort=site.theme_variables.page_metadata.coordinators_sort %}
             </div>
         </div>
         {%- endif %}
         {%- if has_editors %}
         <div class="tab-pane {% if first_tab == 'editors' %}show active{% endif %}" id="credits-editors" role="tabpanel">
             <div class="editors">
-                {% include contributor-minitiles-page.html contributors_list=page.editors sort=site.theme_variables.page_metadata.editors_sort %}
+                {% include contributor-minitiles-page.html contributors_list=page_editors sort=site.theme_variables.page_metadata.editors_sort %}
             </div>
         </div>
         {%- endif %}
         {%- if has_supported_by %}
         <div class="tab-pane {% if first_tab == 'supported-by' %}show active{% endif %}" id="credits-supported-by" role="tabpanel">
-            {%- assign supported_by_sort = site.theme_variables.page_metadata.supported_by_sort -%}
-            {%- if supported_by_sort == nil -%}{%- assign supported_by_sort = site.theme_variables.page_metadata.affiliations_sort -%}{%- endif -%}
-            {% include supported-by-tiles-page.html supported_by_list=supported_by sort=supported_by_sort %}
+            {% include supported-by-tiles-page.html supported_by_list=supported_by sort=site.theme_variables.page_metadata.supported_by_sort %}
         </div>
         {%- endif %}
         {%- if has_citations %}
         <div class="tab-pane {% if first_tab == 'citations' %}show active{% endif %}" id="credits-citations" role="tabpanel">
-            {% include citation-page.html contributors_list=page.contributors sort=site.theme_variables.page_metadata.contributors_sort %}
+            {% include citation-page.html contributors_list=page_contributors sort=site.theme_variables.page_metadata.contributors_sort %}
         </div>
         {%- endif %}
     </div>

@@ -5,21 +5,22 @@
 {%- endif %}
 {%- assign tool_matches_total = 0 %}
 {%- assign country_pages = site.pages | where_exp: "item", "item.search_exclude != true" | where_exp:"item","item.national_resources != nil" %}
-{%- unless country_pages.size == 0  %}
+{%- if country_pages.size > 0 %}
 {%- assign query = "related_pages." | append: page.type %}
 {%- for country_page in country_pages %}
 {%- if include.tag %}
 {%- assign tool_matches = country_page.national_resources | where_exp:"resource","resource.related_pages != nil" | where: query, include.tag %}
-{%- unless tool_matches.size == 0 %}
+{%- if tool_matches.size > 0 %}
 {%- assign tool_matches_total = tool_matches_total | plus: tool_matches.size %}
-{%- endunless %}
+{%- endif %}
 {%- else %}
-{%- assign tool_matches_total = tool_matches_total | plus: country_page.national_resources.size %}
+{%- assign country_resources = country_page.national_resources | default: nil | compact %}
+{%- assign tool_matches_total = tool_matches_total | plus: country_resources.size %}
 {%- endif %}
 {%- endfor %}
-{%- endunless %}
-{%- unless tools.size == 0  and tool_matches_total == 0 %}
-{%- if include.tag and tools.size != 0 %}
+{%- endif %}
+{%- if tools.size > 0 or tool_matches_total > 0 %}
+{%- if include.tag and tools.size > 0 %}
 <a class="visually-hidden-focusable" href='#skip-tool-table'>Skip tool table</a>
 {%- if site.theme_variables.headings.resource-table-all-collapse %}
 <a data-bs-toggle="collapse" href="#tools_collapse" role="button" aria-expanded="false" aria-controls="tools_collapse" class="d-flex align-items-baseline pb-3 border-top info-collapse">
@@ -33,7 +34,7 @@
 {%- elsif tools.size == 0 and site.theme_variables.headings.resource-table-all-collapse == false or site.theme_variables.headings.resource-table-all-collapse == nil %}
 <h2 class="h2-like fs-2">{{site.theme_variables.headings.resource-table-all | default: 'Tools and resources on this page' }}</h2>
 {%- endif %}
-{%- unless tools.size == 0 %}
+{%- if tools.size > 0 %}
 <div class="table-responsive mt-4">
     <table class="tooltable table display">
         <thead>
@@ -88,8 +89,9 @@
                                 <li>
                                     <a class="dropdown-item no-ext-icon" href="{{ inst.url }}">
                                         {{ inst.name }}
-                                        {%- if inst.country_code.size != 0 %}
-                                            <span class="fi ms-2 shadow-sm fi-{{ inst.country_code | downcase }}"></span>
+                                        {%- assign inst_country_code = inst.country_code | strip %}
+                                        {%- if inst_country_code != "" %}
+                                            <span class="fi fi-inline ms-2 shadow-sm fi-{{ inst.country_code | downcase }}"></span>
                                         {%- endif %}
                                     </a>
                                 </li>
@@ -137,8 +139,8 @@
 <div id="skip-tool-table"></div>
 {%- endif %}
 
-{%- endunless %}
-{%- unless tool_matches_total == 0 %}
+{%- endif %}
+{%- if tool_matches_total > 0 %}
 {%- if include.tag %}
 <a class="visually-hidden-focusable" href='#skip-nat-tool-table'>Skip national tools table</a>
 {%- if site.theme_variables.headings.resource-table-all-collapse %}
@@ -172,14 +174,14 @@
             {%- if include.tag %}
             {%- assign tool_matches = country_page.national_resources | where_exp:"resource","resource.related_pages != nil" | where: query, include.tag | sort_natural: "name" %}
             {%- else %}
-            {%- assign tool_matches = country_page.national_resources %}
+            {%- assign tool_matches = country_page.national_resources | default: nil | compact %}
             {%- endif %}
             {%- for tool in tool_matches %}
             <tr>
                 {% if tool.url %}
-                <td><a href="{{tool.url}}">{{tool.name}}</a><a href="{{country_page.url | relative_url }}" data-bs-toggle="tooltip" title="{{country_page.title}}"><span class="fi ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
+                <td><a href="{{tool.url}}">{{tool.name}}</a><a href="{{country_page.url | relative_url }}" data-bs-toggle="tooltip" title="{{country_page.title}}"><span class="fi fi-inline ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
                 {%- else %}
-                <td>{{tool.name}}<a href="{{country_page.url}}"><span class="fi ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
+                <td>{{tool.name}}<a href="{{country_page.url}}"><span class="fi fi-inline ms-2 shadow-sm fi-{{country_page.country_code | downcase }}"></span></a></td>
                 {%- endif %}
                 <td>{{tool.description | markdownify }}
                     {%- if tool.instance_of or tool.how_to_access %}
@@ -197,14 +199,13 @@
                 {%- if tool.related_pages %}
                 {%- capture related_pages %}
                 {%- for section in tool.related_pages %}
-                {%- unless section[1].size == 0 %}
-                {%- for tag in section[1] %}
+                {%- assign section_ids = section[1] | default: nil | compact %}
+                {%- for tag in section_ids %}
                 {%- unless tag == page.page_id %}
                 {%- assign related_page = site.pages | where:"page_id",tag | first %}
                 <a class="nohover" href="{{related_page.url | relative_url }}" data-bs-toggle="tooltip" title="{{related_page.type | replace: '_', ' ' | capitalize }}"><span class="badge default-badge">{{ related_page.title | truncate: 25 }}</span></a>
                 {%- endunless %}
                 {%- endfor %}
-                {%- endunless %}
                 {%- endfor %}
                 {%- endcapture %}
                 <td>{{related_pages}}</td>
@@ -237,5 +238,5 @@
 {%- endif %}
 <div id="skip-nat-tool-table"></div>
 {%- endif %}
-{%- endunless %}
-{%- endunless %}
+{%- endif %}
+{%- endif %}

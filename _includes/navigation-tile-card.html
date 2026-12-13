@@ -2,8 +2,7 @@
 {%- assign tile_variant = include.variant | default: "related" -%}
 {%- assign is_section_tile = false -%}
 {%- if tile_variant == "section" -%}{%- assign is_section_tile = true -%}{%- endif -%}
-{%- assign tile_supported_by = tile_page.supported_by -%}
-{%- if tile_supported_by == nil -%}{%- assign tile_supported_by = tile_page.affiliations -%}{%- endif -%}
+{%- assign tile_supported_by = tile_page.supported_by | default: nil | compact -%}
 <div class="card h-100 navigation-tile-card-with-side flex-row">
     <div class="card-body d-flex flex-column">
         <div class="d-flex align-items-center">
@@ -23,9 +22,9 @@
         {%- if tile_description %}
         <p class="card-text{% if is_section_tile == true %} h-100{% endif %}">{{ tile_description }}</p>
         {%- endif %}
-        {%- if is_section_tile == true and tile_supported_by %}
+        {%- if is_section_tile == true and tile_supported_by.size > 0 %}
         {%- assign pageaffil = tile_supported_by | sort %}
-        {%- assign alllogos = site.data.affiliations | default: site.data.supported_by %}
+        {%- assign alllogos = site.data.supported_by %}
         {%- assign allcountries = site.data.countries %}
         <div class="d-flex align-items-center flex-wrap gap-2">
             <span><b><small>Supported by:</small></b></span>
@@ -39,7 +38,7 @@
             {%- else %}
             <a role="button" data-bs-toggle="tooltip" title="{{allcountries[country]}}" class="btn btn-sm bg-white hover-primary disabled border-white" aria-disabled="true">
                 {%- endif %}
-                <div class="d-block supported-by-img-sm">
+                <div class="d-flex align-items-center supported-by-img-sm">
                     <span class="fi fi-{{affiliation | downcase}} shadow-sm"></span>
                 </div>
             </a>
