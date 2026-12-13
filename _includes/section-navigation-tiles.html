@@ -1,9 +1,8 @@
 {%- assign show_supported_by = include.supported_by -%}
-{%- if show_supported_by == nil -%}{%- assign show_supported_by = include.affiliations -%}{%- endif -%}
 {%- if show_supported_by == true or include.search == true %}
 {%- assign allcountries = site.data.countries %}
 {%- for current_page in site.pages | sorted %}
-{%- assign current_page_supported_by = current_page.supported_by | default: current_page.affiliations | default: nil | compact -%}
+{%- assign current_page_supported_by = current_page.supported_by | default: nil | compact -%}
 {%- if current_page_supported_by.size > 0 and current_page.search_exclude != true and current_page.type == include.type %}
 {%- assign pagesupporters = current_page_supported_by | join: ", " %}
 {%- if allaffiliations %}
@@ -77,7 +76,7 @@
     {%- assign except = include.except | split: ", " %}
     {%- if current_page.title and current_page.search_exclude != true %}
     {%- unless except contains current_page.name %}
-    {%- assign current_page_supported_by = current_page.supported_by | default: current_page.affiliations | default: nil | compact -%}
+    {%- assign current_page_supported_by = current_page.supported_by | default: nil | compact -%}
     {%- if current_page_supported_by.size > 0 %}
     {%- capture affiliations_classes -%}
     {%- assign affiliations_output = "" %}
