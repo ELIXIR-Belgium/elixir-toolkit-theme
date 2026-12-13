@@ -16,17 +16,18 @@
                     <!-- navigation entries -->
                     {%- assign topnav = site.data.topnav %}
                     {%- for item in topnav.subitems %}
-                    <li class="nav-item {% if item.subitems %}dropdown {% endif %}">
+                    {%- assign item_subitems = item.subitems | default: nil | compact %}
+                    <li class="nav-item {% if item_subitems.size > 0 %}dropdown {% endif %}">
                         {%- assign page_sidebar = page.sidebar | downcase | replace: "-", "_" | replace: " ", "_" %}
                         {%- assign nav_title = item.title | downcase | replace: "-", "_" | replace: " ", "_" %}
                         {%- if item.external_url %}
                         <a class="nav-link ps-2" href="{{item.external_url}}" target="_blank" rel="noopener">{{item.title}}</a>
                         {%- elsif page.url == item.url or page_sidebar == nav_title %}
                         <a class="nav-link ps-2 active" aria-current="page" href="{{item.url | relative_url }}">{{item.title}}</a>
-                        {%- elsif item.subitems %}
+                        {%- elsif item_subitems.size > 0 %}
                         <a class="nav-link ps-2 dropdown-toggle" href="#" id="Dropdown{{item.title | jsonify }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{item.title}}</a>
                         <ul class="dropdown-menu" aria-labelledby="Dropdown{{item.title | jsonify }}">
-                            {%- for subitem in item.subitems %}
+                            {%- for subitem in item_subitems %}
                             <li>
                                 {%- if subitem.hr == true %}
                                 <hr class="dropdown-divider">

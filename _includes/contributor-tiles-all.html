@@ -17,8 +17,9 @@
 {%- endfor %}
 {%- else %}
 {%- for page in site.pages %}
-{%- if page.contributors and page.search_exclude != true and page.contributors.size != 0 %}
-{%- assign pagecontr = page.contributors | join: ", " %}
+{%- assign page_contributors = page.contributors | default: nil | compact %}
+{%- if page_contributors.size > 0 and page.search_exclude != true %}
+{%- assign pagecontr = page_contributors | join: ", " %}
 {%- if allcontrstr %}
 {%- assign allcontrstr = allcontrstr | append: ", " | append: pagecontr %}
 {%- else %}
@@ -38,7 +39,7 @@
 {%- unless include.sort == false %}
 {%- assign allcontributors = allcontributors | sort %}
 {%- endunless %}
-{%- unless allcontributors.size == 0 %}
+{%- if allcontributors.size > 0 %}
 <div class="row row-cols-2 row-cols-sm-3{%- if nr < 4 %} row-cols-md-4{%- endif %} row-cols-xl-{{nr}} g-4 contributor-cards mb-4">
   {%- for contributor_name in allcontributors %}
   {%- assign data = contributors_lookup[contributor_name] %}
@@ -47,4 +48,4 @@
   </div>
   {%- endfor %}
 </div>
-{%- endunless %}
+{%- endif %}
