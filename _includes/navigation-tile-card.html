@@ -2,7 +2,7 @@
 {%- assign tile_variant = include.variant | default: "related" -%}
 {%- assign is_section_tile = false -%}
 {%- if tile_variant == "section" -%}{%- assign is_section_tile = true -%}{%- endif -%}
-{%- assign tile_supported_by = tile_page.supported_by -%}
+{%- assign tile_supported_by = tile_page.supported_by | default: nil | compact -%}
 <div class="card h-100 navigation-tile-card-with-side flex-row">
     <div class="card-body d-flex flex-column">
         <div class="d-flex align-items-center">
@@ -21,7 +21,7 @@
         {%- if tile_page.description %}
         <p class="card-text{% if is_section_tile == true %} h-100{% endif %}">{{ tile_page.description}}</p>
         {%- endif %}
-        {%- if is_section_tile == true and tile_supported_by %}
+        {%- if is_section_tile == true and tile_supported_by.size > 0 %}
         {%- assign pageaffil = tile_supported_by | sort %}
         {%- assign alllogos = site.data.supported_by %}
         {%- assign allcountries = site.data.countries %}

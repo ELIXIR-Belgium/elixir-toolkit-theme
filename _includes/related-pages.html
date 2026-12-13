@@ -1,17 +1,15 @@
-{%- assign actual_related = nil %}
+{%- assign actual_related = false %}
 {%- for section in page.related_pages %}
-{%- unless section[1].size == 0 %}
-{%- assign actual_related = 1 %}
-{%- endunless %}
+{%- assign section_ids = section[1] | default: nil | compact %}
+{%- if section_ids.size > 0 %}{%- assign actual_related = true %}{%- endif %}
 {%- endfor %}
-{%- if actual_related != nil %}
+{%- if actual_related %}
 <!-- Related pages -->
 <h2>{{site.theme_variables.headings.related-pages | default: 'Related pages' }}</h2>
 <div class="row row-cols-1 row-cols-md-2 g-4 mt-2 navigation-tiles">
-    {%- if page.related_pages %}
     {%- for section in page.related_pages %}
-    {%- unless section[1].size == 0 %}
-    {%- for page_id in section[1] %}
+    {%- assign section_ids = section[1] | default: nil | compact %}
+    {%- for page_id in section_ids %}
     {%- assign section_pages = site.pages | where:"type", section[0] %}
     {%- assign page_hit = section_pages | where:"page_id", page_id | first %}
     {%- if page_hit %}
@@ -20,8 +18,6 @@
     </div>
     {%- endif %}
     {%- endfor %}
-    {%- endunless %}
     {%- endfor %}
-    {%- endif %}
 </div>
 {%- endif %}
