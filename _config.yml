@@ -16,20 +16,24 @@ date_format: "%-d %B %Y"
 dsw_deep_link_prefix: https://researchers.ds-wizard.org/knowledge-models/dsw:root:latest/preview?questionUuid=
 # prefix for DSW deep links to a certain question
 
+# Web analytics: only included when JEKYLL_ENV=production.
+# A cookie consent banner is shown when gtag is set, or when matomo is set and matomo_cookies is true.
+
 gtag:
-# Google analytics tag
+# Google analytics tag. Only loaded after the visitor accepts cookies
 
 matomo:
 # Matomo domain where Matomo is running
 matomo_id:
 # Integer indicating the Matomo Website ID
 matomo_cookies: true
-# Boolean that determines whether a Matomo tracking cookie is used or not
+# true: Matomo tracks without cookies until the visitor accepts them (shows the cookie banner)
+# false: Matomo never uses cookies (no cookie banner needed)
 
 plausible:
-# Plausible tag
+# Plausible tag. Plausible is cookieless and does not trigger the cookie banner
 plausible_src:
-# default: 'https://plausible.io/js/plausible.js
+# default: 'https://plausible.io/js/plausible.js'
 
 exclude:
   - .gitignore
@@ -78,6 +82,7 @@ theme_variables:
   # back_to_top: true
   # dev-info-banner: false
   # privacy_statement_url: /privacy
+  # cookie_banner_text: "We would like to use cookies to understand how this website is used and to improve it. If you decline, we only collect anonymous visit statistics without cookies. Read our [privacy policy](/privacy) to find out more."
   # github_buttons:
     # position: top
     # edit_me: true

@@ -29,6 +29,8 @@ We use [Matomo](https://matomo.org/), an open source analytics platform, to unde
 
 We use [Google Analytics](https://marketingplatform.google.com/about/analytics/) to understand how this website is used. Google Analytics is only loaded **after you accept cookies**. If you decline or make no choice, no data is sent to Google. Read [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
+We use [Plausible](https://plausible.io/), a privacy-friendly analytics service that does not use cookies and does not collect personal data. Visits are counted anonymously, so Plausible is not affected by your cookie choice. Read the [Plausible data policy](https://plausible.io/data-policy).
+
 ## Cookies
 
 Cookies are small text files stored by your browser. This website uses the following cookies:
@@ -39,6 +41,8 @@ Cookies are small text files stored by your browser. This website uses the follo
 | `_pk_id.*` | Matomo: distinguishes returning visitors | 13 months | Only after you accept |
 | `_pk_ses.*` | Matomo: groups page views into a single visit | 30 minutes | Only after you accept |
 | `_ga`, `_ga_*` | Google Analytics: distinguishes visitors and sessions | Up to 2 years | Only after you accept |
+
+You can <a href="#" data-cookie-settings>change your cookie settings</a> at any time.
 
 ## Your rights
 

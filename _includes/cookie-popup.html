@@ -1,7 +1,7 @@
 {%- assign ett_consent_needed = false %}
 {%- if site.gtag %}{% assign ett_consent_needed = true %}{% endif %}
 {%- if site.matomo and site.matomo_cookies != false %}{% assign ett_consent_needed = true %}{% endif %}
-{%- if ett_consent_needed %}
+{%- if ett_consent_needed and jekyll.environment == "production" %}
 {%- assign privacy_url = site.theme_variables.privacy_statement_url | default: '/privacy' | relative_url %}
 <!-- START Cookie consent banner -->
 <div class="cookiealert position-fixed p-4 rounded-4 shadow-lg" role="region" aria-label="Cookie consent">

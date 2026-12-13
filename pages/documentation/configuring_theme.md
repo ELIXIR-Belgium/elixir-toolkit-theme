@@ -41,7 +41,7 @@ plausible_src:
 
 ## Web analytics and cookie consent
 
-The theme supports Matomo, Google Analytics and Plausible. Analytics scripts are only included when the [Jekyll environment](https://jekyllrb.com/docs/configuration/environments/) is "production". A cookie banner with **Accept** and **Decline** buttons appears when the website uses analytics cookies, which is the case when `gtag` is set, or when `matomo` is set and `matomo_cookies` is not `false`.
+The theme supports Matomo, Google Analytics and Plausible. Analytics scripts are only included when the [Jekyll environment](https://jekyllrb.com/docs/configuration/environments/) is "production". In production, a cookie banner with **Accept** and **Decline** buttons appears when the website uses analytics cookies, which is the case when `gtag` is set, or when `matomo` is set and `matomo_cookies` is not `false`.
 
 | Service | No choice made or declined | Accepted |
 |---|---|---|
@@ -70,7 +70,7 @@ theme_variables:
   back_to_top: true
   dev-info-banner: false
   privacy_statement_url: /privacy
-  cookie_banner_text:
+  cookie_banner_text: "We would like to use cookies to understand how this website is used and to improve it. If you decline, we only collect anonymous visit statistics without cookies. Read our [privacy policy](/privacy) to find out more."
   github_buttons:
     position: top
     edit_me: true
@@ -112,7 +112,7 @@ More detailed information about these settings can be found here:
 * **`back_to_top`**: Enables the back to top button.
 * **`dev-info-banner`**: Show a development banner including the commit and branch the website is deployed from, when the [Jekyll environment](https://jekyllrb.com/docs/configuration/environments/) is "development". Default: *false*
 * **`privacy_statement_url`**: Custom path to the privacy page. This is used in the cookie banner.
-* **`cookie_banner_text`**: Custom text for the cookie banner, written in Markdown. Default: a short message that adapts to the configured analytics service and links to the privacy page.
+* **`cookie_banner_text`**: Custom text for the cookie banner, written in Markdown. The default text links to `privacy_statement_url` and adapts to the configured analytics service: when only Google Analytics uses cookies, the second sentence reads "If you decline, no analytics cookies are set."
 * **github_buttons**: Buttons that link to GitHub actions.
   * **`position`**: Can be `top`, next to the title, or `bottom`, under the page content.
   * **`edit_me`**: Enable the "propose an edit on this page" button.
