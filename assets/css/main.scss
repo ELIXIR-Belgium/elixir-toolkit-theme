@@ -790,7 +790,9 @@ header .navbar {
         color: $text-muted;
         padding: 0.25rem 0.5rem;
         position: relative;
-        
+        // Own stacking context, so the link highlight below can sit behind the item's content
+        isolation: isolate;
+
         a {
             display: inline-flex;
             align-items: center;
@@ -812,6 +814,8 @@ header .navbar {
                 right: 0;
                 bottom: 0;
                 border-radius: $border-radius;
+                // Behind the text and buttons: the highlight is a background, not an overlay
+                z-index: -1;
             }
 
             &:hover,&.active {
