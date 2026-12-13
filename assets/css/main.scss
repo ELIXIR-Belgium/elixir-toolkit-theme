@@ -1310,6 +1310,10 @@ footer {
     a:hover {
         color: $footer-link-color-hover !important;
     }
+
+    .btn-outline-primary {
+        --bs-btn-color: #{$footer-color};
+    }
 }
 
 .cookiealert.show {
