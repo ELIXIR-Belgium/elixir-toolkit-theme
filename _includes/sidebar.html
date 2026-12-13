@@ -6,8 +6,9 @@
 {%- capture planning -%}{%- if page.url == "/planning" -%}st5{%- else -%}st15{%- endif -%}{%- endcapture -%}
 {%- capture collecting -%}{%- if page.url == "/collecting" -%}st6{%- else -%}st16{%- endif -%}{%- endcapture -%}
 {%- capture sharing -%}{%- if page.url == "/sharing" -%}st7{%- else -%}st17{%- endif -%}{%- endcapture -%}
-<button class="btn text-start d-lg-none hover-primary collapsed sidebar-collapse w-100 mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#side-nav" aria-controls="side-nav" aria-expanded="true" aria-label="Toggle navigation">
-    {{ page.sidebar | capitalize | replace: "_", " " }} menu <i title="navbar-toggler" class="icon-menu ms-2"></i>
+<button class="btn d-flex d-lg-none align-items-center justify-content-between text-start hover-primary collapsed sidebar-collapse w-100 mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#side-nav" aria-controls="side-nav" aria-expanded="false" aria-label="Toggle navigation">
+    <span>{{ page.sidebar | capitalize | replace: "_", " " }} menu</span>
+    <i class="icon-menu ms-2" aria-hidden="true"></i>
 </button>
 <nav class="collapse text-muted" id="side-nav" aria-label="Side navigation">
     {%- if sidebar.title or sidebar.version %}
