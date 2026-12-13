@@ -3,7 +3,7 @@ title: General page 5
 type: Example_pages
 contributors: [Bert Droesbeke, Long Example Contributor , Example Contributor, Example Contributor2, Example Contributor3]
 coordinators: [Bert Droesbeke] 
-description: shows contributor and coordinator metadata with related page tiles
+description: Shows contributor and coordinator metadata with related page tiles.
 page_id: gp5
 related_pages: 
     Example_pages: [gp2, gp3]

@@ -1,7 +1,7 @@
 ---
 title: General page 3
 type: Example_pages
-description: demonstrates country-specific resource metadata without a table of contents
+description: Demonstrates country-specific resource metadata without a table of contents.
 country_code: BE
 page_id: gp3
 toc: false

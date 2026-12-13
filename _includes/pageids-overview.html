@@ -19,7 +19,7 @@
             <tr>
                 <td><a href="{{ section_page.url | relative_url }}">{{section_page.title}}</a></td>
                 <td>{{section_page.page_id}}</td>
-                <td>{{section_page.description | default: "no description"}}</td>
+                <td>{{section_page.description | default: section_page.summary | default: "no description"}}</td>
                 <td>{{section_page.url}}</td>
             </tr>
             {%- endfor %}

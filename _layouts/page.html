@@ -18,9 +18,7 @@ layout: default
         {%- endif %}
         </h1>
         {%- endif %}
-        {%- if page.summary %}
-        <div class="summary">{{page.summary}}</div>
-        {%- endif %}
+        {%- include page-lead.html %}
     </div>
     {%- if page.toc or page.toc == nil or page.page_img %}
     <div id="toc" class="text-muted sticky-xl-top">

@@ -18,9 +18,7 @@ layout: default
         <p class="blog-meta d-flex align-items-center gap-2 text-muted">
             <i class="icon-calendar" aria-hidden="true"></i><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
         </p>
-        {%- if page.description %}
-        <p class="blog-post-lead">{{page.description}}</p>
-        {%- endif %}
+        {%- include page-lead.html blog=true %}
     </div>
     {%- if page.toc or page.toc == nil or page.page_img %}
     <div id="toc" class="text-muted sticky-xl-top">

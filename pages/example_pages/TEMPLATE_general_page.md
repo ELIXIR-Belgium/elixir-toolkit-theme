@@ -5,7 +5,7 @@ contributors: [Bert Droesbeke]
 search_exclude: true
 sitemap: false
 no_robots: true
-description: copyable starting point for a metadata-rich example page
+description: Copyable starting point for a metadata-rich example page.
 page_id: template_example
 supported_by: [ELIXIR Europe, BE, SE]
 faircookbook:

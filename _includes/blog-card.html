@@ -1,5 +1,5 @@
 {%- assign post = include.post %}
-{%- assign excerpt = post.description %}
+{%- assign excerpt = post.description | default: post.summary %}
 {%- unless excerpt %}
 {%- assign body = post.content | strip %}
 {%- assign opening_tag = body | slice: 0, 3 %}

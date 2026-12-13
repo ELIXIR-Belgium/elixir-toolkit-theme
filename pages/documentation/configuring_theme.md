@@ -103,6 +103,7 @@ theme_variables:
   fonts:
     - url to a font
   breadcrumb: false
+  page_description: true
 ```
 
 More detailed information about these settings can be found here:
@@ -143,4 +144,5 @@ More detailed information about these settings can be found here:
   * **`fosstodon`**: Add the URL to a Fosstodon page. Default: `false`.
 * **`theme_color`**: This is the primary theme color which is used in the metadata of the website. Please use the hex color without the hashtag as value.
 * **`fonts`**: List URLs to Google Fonts or other custom fonts for your website.
+* **`page_description`**: Show the page `description` under the title of every page. Set it to `false` when your descriptions are written for navigation tiles and do not read well on their own. Pages that still use the deprecated `summary` field always show it. Blog posts always show their description. Default: *true*
 * **`breadcrumb`**: Adds a breadcrumb above the title of every page. The breadcrumb will always represent the URL pattern and works best in combination with [permalink style](https://jekyllrb.com/docs/permalinks/#built-in-formats) *pretty*. Default: *false*
