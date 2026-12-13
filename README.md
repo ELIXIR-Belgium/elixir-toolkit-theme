@@ -190,6 +190,7 @@ This theme would not be possible without following open source projects:
 - [Font-Awesome](https://github.com/FortAwesome/Font-Awesome) - Icon library kept available for backwards compatibility, brand icons and markdown/sidebar content
 - [flag-icons](https://github.com/lipis/flag-icons) - A curated collection of all country flags in SVG + css integration
 - [clipboard.js](https://github.com/zenorocha/clipboard.js) - Modern copy to clipboard. No Flash. Just 3kb gzipped clipboard.
+- [Turndown](https://github.com/mixmark-io/turndown) and [turndown-plugin-gfm](https://github.com/mixmark-io/turndown-plugin-gfm) - Convert the page HTML to Markdown for the "Copy page" button
 
 ## Attribution
 
