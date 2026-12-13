@@ -4,7 +4,7 @@
 {%- if ett_consent_needed and jekyll.environment == "production" %}
 {%- assign privacy_url = '/privacy' | relative_url %}
 <!-- START Cookie consent banner -->
-<div class="cookiealert position-fixed p-4 rounded-4 shadow-lg" role="region" aria-label="Cookie consent">
+<div class="cookiealert position-fixed p-4 rounded-4 shadow" role="region" aria-label="Cookie consent">
     <p class="d-flex align-items-center gap-2 mb-2 fs-6 fw-semibold"><i class="icon-cookie" aria-hidden="true"></i> Cookies</p>
     <div>
         {%- if site.theme_variables.cookie_banner_text %}
