@@ -5,7 +5,6 @@
 {%- assign has_supported_by = false -%}
 {%- assign has_citations = false -%}
 {%- assign supported_by = page.supported_by -%}
-{%- if supported_by == nil -%}{%- assign supported_by = page.affiliations -%}{%- endif -%}
 
 {%- if page.contributors and page.contributors.size > 0 -%}{%- assign has_contributors = true -%}{%- endif -%}
 {%- if page.coordinators and page.coordinators.size > 0 -%}{%- assign has_coordinators = true -%}{%- endif -%}
@@ -81,9 +80,7 @@
         {%- endif %}
         {%- if has_supported_by %}
         <div class="tab-pane {% if first_tab == 'supported-by' %}show active{% endif %}" id="credits-supported-by" role="tabpanel">
-            {%- assign supported_by_sort = site.theme_variables.page_metadata.supported_by_sort -%}
-            {%- if supported_by_sort == nil -%}{%- assign supported_by_sort = site.theme_variables.page_metadata.affiliations_sort -%}{%- endif -%}
-            {% include supported-by-tiles-page.html supported_by_list=supported_by sort=supported_by_sort %}
+            {% include supported-by-tiles-page.html supported_by_list=supported_by sort=site.theme_variables.page_metadata.supported_by_sort %}
         </div>
         {%- endif %}
         {%- if has_citations %}

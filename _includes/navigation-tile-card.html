@@ -3,7 +3,6 @@
 {%- assign is_section_tile = false -%}
 {%- if tile_variant == "section" -%}{%- assign is_section_tile = true -%}{%- endif -%}
 {%- assign tile_supported_by = tile_page.supported_by -%}
-{%- if tile_supported_by == nil -%}{%- assign tile_supported_by = tile_page.affiliations -%}{%- endif -%}
 <div class="card h-100 navigation-tile-card-with-side flex-row">
     <div class="card-body d-flex flex-column">
         <div class="d-flex align-items-center">
@@ -24,7 +23,7 @@
         {%- endif %}
         {%- if is_section_tile == true and tile_supported_by %}
         {%- assign pageaffil = tile_supported_by | sort %}
-        {%- assign alllogos = site.data.affiliations | default: site.data.supported_by %}
+        {%- assign alllogos = site.data.supported_by %}
         {%- assign allcountries = site.data.countries %}
         <div class="d-flex align-items-center flex-wrap gap-2">
             <span><b><small>Supported by:</small></b></span>

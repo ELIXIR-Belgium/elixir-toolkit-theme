@@ -129,7 +129,6 @@ More detailed information about these settings can be found here:
   * **`coordinators_sort`**: Default: *true*
   * **`editors_sort`**: Default: *true*
   * **`supported_by_sort`**: Default: *true*
-  * **`affiliations_sort`**: Deprecated alias for `supported_by_sort`; it will be removed in ETT v8.0.0.
 * **toc**: Settings related to the table of contents.
   * **`min_headings`**: The minimum number of headings on a page before the table of contents appears. This has to be an integer. Default: `1`.
   * **`headings`**: The headings indexed by the table of contents. This can be a list or one value, for example `h1, h2, h3` or `h2`. Default: `main h2`.
