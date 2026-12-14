@@ -1,14 +1,13 @@
-{%- assign EMPTY = "" | split: "" %}
-{%- assign footer_columns = site.data.footer.columns | default: EMPTY %}
+{%- assign footer_columns = site.data.footer.columns | default: nil | compact %}
 {%- assign footer_copyright = site.data.footer.copyright %}
 {%- assign footer_extra_line = site.data.footer.extra_line %}
-{%- if footer_columns != EMPTY or footer_copyright or footer_extra_line %}
+{%- if footer_columns.size > 0 or footer_copyright or footer_extra_line %}
 <footer id="footer">
-    {%- if footer_columns != EMPTY or footer_extra_line %}
+    {%- if footer_columns.size > 0 or footer_extra_line %}
     <div class="container py-4 g-lg-5">
-        {%- if footer_columns != EMPTY %}
+        {%- if footer_columns.size > 0 %}
         <div class="row g-4 d-flex justify-content-between">
-            {%- for column in site.data.footer.columns %}
+            {%- for column in footer_columns %}
             {%- if column.type == "image" %}
             <div class="col-6 col-lg-{{column.width}} d-flex justify-content-lg-{% if forloop.first == true %}start{% elsif forloop.last == true %}end{% else %}center{% endif %}">
                 <img class="my-auto" width="{{column.image_width}}" src="{{ column.src | relative_url }}" alt="{{column.alt}}"/>

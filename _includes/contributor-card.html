@@ -11,8 +11,9 @@
   </div>
   <div class="card-body text-center py-0">
     <p class="card-title">{{ include.name }}</p>
-    {%- if include.affiliation %}
-    <p class="card-affiliation">{{ include.affiliation | join: " / " }}</p>
+    {%- assign card_affiliation = include.affiliation | default: nil | compact %}
+    {%- if card_affiliation.size > 0 %}
+    <p class="card-affiliation">{{ card_affiliation | join: " / " }}</p>
     {%- endif -%}
   </div>
   {%- if include.git or include.email or include.orcid %}

@@ -31,11 +31,6 @@ This website includes focused examples you can compare while reading this page: 
 
 * **`supported_by`**: List the organizations that support the page. Each organization name must match an entry in [*_data/supported_by.yml*](supported_by). Supporters are displayed in the **Supported by** tab at the bottom of the page and in the page's section navigation tile. See [General page 1](general_page) for page-level supporters.
 
-* **`affiliations`**: Deprecated alias for `supported_by`. It remains supported for backwards compatibility, but will be removed in ETT v8.0.0. Migrate existing page front matter to `supported_by` before upgrading to v8.
-
-  {: .note }
-  > The `_data/affiliations.yml` data file is likewise deprecated in favor of `_data/supported_by.yml` and will be removed in ETT v8.0.0.
-
 * **`search_exclude`**: When set to `true`, the page is excluded from search results. Default: `false`. See [Template example](TEMPLATE_general_page) for a hidden template page.
 
 * **`sitemap`**: Include the page in `sitemap.xml`. Default: `true`. See [Template example](TEMPLATE_general_page), where it is disabled.

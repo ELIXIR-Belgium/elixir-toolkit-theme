@@ -180,6 +180,7 @@ This will start the docker container and serve the website locally. Make sure th
 
 This theme would not be possible without following open source projects:
 
+- [elixir-toolkit-theme-plugins](https://github.com/ELIXIR-Belgium/elixir-toolkit-theme-plugins) - Companion Jekyll plugins providing the `tool` tag and the data behind the tools and resources tables
 - [Bootstrap5](https://github.com/twbs/bootstrap) - As main CSS framework
 - [DataTables](https://github.com/DataTables/DataTablesSrc) - To generate tables that are sortable, searchable and contain pagination
 - [AnchorJS](https://github.com/bryanbraun/anchorjs) - Adds deep anchor links to the headings
