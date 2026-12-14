@@ -2,7 +2,7 @@
 {%- assign show_github_history_button = site.theme_variables.github_buttons.history %}
 {%- assign show_github_open_issue_button = site.theme_variables.github_buttons.open_issue %}
 {%- assign show_copy_page_button = false %}
-{%- if site.theme_variables.copy_page != false and page.copy_page != false %}{%- assign show_copy_page_button = true %}{%- endif %}
+{%- if site.theme_variables.copy_page != false %}{%- assign show_copy_page_button = true %}{%- endif %}
 {%- assign repo_url = page.github.repository_url | default: site.github.repository_url %}
 {%- assign repo_branch = page.github.branch | default: site.github.source.branch %}
 {%- assign file_path = page.github.file_path | default: page.path %}

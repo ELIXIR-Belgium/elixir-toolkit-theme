@@ -35,8 +35,6 @@ This website includes focused examples you can compare while reading this page: 
 
 * **`sitemap`**: Include the page in `sitemap.xml`. Default: `true`. See [Template example](TEMPLATE_general_page), where it is disabled.
 
-* **`copy_page`**: When set to `false`, the "Copy page as Markdown" button is hidden on this page. Has no effect when [`copy_page`](configuring_theme#additional-settings) is disabled site-wide. Default: `true`.
-
 * **`no_robots`**: When set to `true`, the page asks search engines not to index it. Default: `false`. See [Template example](TEMPLATE_general_page), where `search_exclude`, `sitemap` and `no_robots` are used together.
 
 * **`sidebar`**: Alternative sidebar name, corresponding to a filename in `_data/sidebars/`. Default: `main`. If no sidebar is set, or `sidebar: false`, no sidebar is shown. See [General page 6](general_page_6) for a page without a sidebar.

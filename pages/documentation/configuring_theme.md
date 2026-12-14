@@ -117,7 +117,7 @@ More detailed information about these settings can be found here:
   * **`edit_me`**: Enable the "propose an edit on this page" button.
   * **`open_issue`**: Enable the "open an issue on this page" button.
   * **`history`**: Enable the "history of this page" button.
-* **`copy_page`**: Show a button next to the GitHub buttons that copies the page content as Markdown, for example to paste it into an AI assistant. Disable it on a single page with `copy_page: false` in its front matter. Default: *true*
+* **`copy_page`**: Show a button next to the GitHub buttons that copies the page content as Markdown, for example to paste it into an AI assistant. Default: *true*
 * **datatables**: Settings related to the DataTables JS library
   * **`searchbuilder`**: SearchBuilder provides the end user with an easy to use UI for them to create their own complex custom search expression for a DataTable. Default: *false*.
   * **`pagelength`**: Number of rows to display on a single page. The entries-per-page dropdown uses `pagelength` multiplied by 2, 5 and 10. Default: `10`.
