@@ -1,8 +1,7 @@
 {%- assign contributors_lookup = site.data.CONTRIBUTORS %}
+{%- assign name_list = include.contributors_list | default: nil | compact %}
 {%- unless include.sort == false %}
-{%- assign name_list = include.contributors_list | sort %}
-{%- else %}
-{%- assign name_list = include.contributors_list %}
+{%- assign name_list = name_list | sort %}
 {%- endunless %}
 <div class="gap-1 rounded page-contributors d-flex flex-wrap">
   {%- for contributor_name in name_list %}

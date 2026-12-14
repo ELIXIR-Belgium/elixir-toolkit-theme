@@ -75,6 +75,7 @@ theme_variables:
     edit_me: true
     open_issue: true
     history: true
+  copy_page: true
   datatables:
     searchbuilder: false
     pagelength: 10
@@ -117,6 +118,7 @@ More detailed information about these settings can be found here:
   * **`edit_me`**: Enable the "propose an edit on this page" button.
   * **`open_issue`**: Enable the "open an issue on this page" button.
   * **`history`**: Enable the "history of this page" button.
+* **`copy_page`**: Show a button next to the GitHub buttons that copies the page content as Markdown, for example to paste it into an AI assistant. Default: *true*
 * **datatables**: Settings related to the DataTables JS library
   * **`searchbuilder`**: SearchBuilder provides the end user with an easy to use UI for them to create their own complex custom search expression for a DataTable. Default: *false*.
   * **`pagelength`**: Number of rows to display on a single page. The entries-per-page dropdown uses `pagelength` multiplied by 2, 5 and 10. Default: `10`.
@@ -130,7 +132,6 @@ More detailed information about these settings can be found here:
   * **`coordinators_sort`**: Default: *true*
   * **`editors_sort`**: Default: *true*
   * **`supported_by_sort`**: Default: *true*
-  * **`affiliations_sort`**: Deprecated alias for `supported_by_sort`; it will be removed in ETT v8.0.0.
 * **toc**: Settings related to the table of contents.
   * **`min_headings`**: The minimum number of headings on a page before the table of contents appears. This has to be an integer. Default: `1`.
   * **`headings`**: The headings indexed by the table of contents. This can be a list or one value, for example `h1, h2, h3` or `h2`. Default: `main h2`.

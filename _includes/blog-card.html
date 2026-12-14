@@ -1,5 +1,6 @@
 {%- assign post = include.post %}
-{%- assign excerpt = post.description | default: post.summary %}
+{%- assign post_contributors = post.contributors | default: nil | compact %}
+{%- assign excerpt = post.description %}
 {%- unless excerpt %}
 {%- assign body = post.content | strip %}
 {%- assign opening_tag = body | slice: 0, 3 %}
@@ -22,8 +23,8 @@
       {%- if excerpt != "" %}
       <p class="card-text">{{ excerpt }}</p>
       {%- endif %}
-      {%- if post.contributors.size > 0 %}
-      <div class="blog-card-contributors">{% include contributor-minitiles-page.html contributors_list=post.contributors sort=false %}</div>
+      {%- if post_contributors.size > 0 %}
+      <div class="blog-card-contributors">{% include contributor-minitiles-page.html contributors_list=post_contributors sort=false %}</div>
       {%- endif %}
     </div>
     <div class="navigation-tile-side d-flex flex-column align-items-end justify-content-end flex-shrink-0 ms-auto p-3">

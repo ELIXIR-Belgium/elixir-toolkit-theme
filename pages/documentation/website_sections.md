@@ -25,7 +25,6 @@ This renders as:
 ### Parameters
 
 * **`supported_by`**: Turn on filtering by supporter (`true` or `false`).
-* **`affiliations`**: Deprecated alias for `supported_by`; it will be removed in ETT v8.0.0.
 * **`type`**: Page `type` to list. Use this when you want to show all pages in a section. Use either `type` or `custom`.
 * **`search`**: Enable search in the tiles (`true` or `false`).
 * **`except`**: Comma-separated list of source file names to hide from the generated tiles, including the file extension. For example: `index.md, TEMPLATE_general_page.md`. Use file names, not page titles or `page_id` values.
