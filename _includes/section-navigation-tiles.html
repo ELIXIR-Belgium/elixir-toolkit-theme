@@ -1,7 +1,7 @@
 {%- assign show_supported_by = include.supported_by -%}
 {%- if show_supported_by == true or include.search == true %}
 {%- assign allcountries = site.data.countries %}
-{%- for current_page in site.pages | sorted %}
+{%- for current_page in site.pages %}
 {%- assign current_page_supported_by = current_page.supported_by | default: nil | compact -%}
 {%- if current_page_supported_by.size > 0 and current_page.search_exclude != true and current_page.type == include.type %}
 {%- assign pagesupporters = current_page_supported_by | join: ", " %}
