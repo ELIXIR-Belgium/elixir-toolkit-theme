@@ -62,6 +62,12 @@
     <script src="{{ 'assets/js/search.js' | relative_url }}"></script>
     {%- endunless %}
     <script src="{{ 'assets/js/clipboard.min.js' | relative_url }}"></script>
+    {%- if site.theme_variables.copy_page != false %}
+    <!-- Copy page as Markdown -->
+    <script src="{{ 'assets/js/turndown.js' | relative_url }}" defer></script>
+    <script src="{{ 'assets/js/turndown-plugin-gfm.js' | relative_url }}" defer></script>
+    <script src="{{ 'assets/js/copy-page.js' | relative_url }}?{{site.time | date: '%s'}}" defer></script>
+    {%- endif %}
     {%- if page.datatable == true %}
     <!-- Include the standard DataTables bits -->
     <link rel="stylesheet" type="text/css" href="{{ 'assets/css/dataTables.bootstrap5.min.css' | relative_url }}">
