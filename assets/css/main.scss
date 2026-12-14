@@ -778,7 +778,7 @@ header .navbar {
 
     i {
         font-size: 1.25rem;
-        float: right;
+        line-height: 1;
     }
 }
 
@@ -790,7 +790,9 @@ header .navbar {
         color: $text-muted;
         padding: 0.25rem 0.5rem;
         position: relative;
-        
+        // Own stacking context, so the link highlight below can sit behind the item's content
+        isolation: isolate;
+
         a {
             display: inline-flex;
             align-items: center;
@@ -812,6 +814,8 @@ header .navbar {
                 right: 0;
                 bottom: 0;
                 border-radius: $border-radius;
+                // Behind the text and buttons: the highlight is a background, not an overlay
+                z-index: -1;
             }
 
             &:hover,&.active {
@@ -1290,17 +1294,17 @@ footer {
 /*-----Cookie consent banner-----*/
 
 .cookiealert {
-    position: fixed;
     background-color: $footer-bg;
     color: $footer-color;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    margin: 0 !important;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: 24rem;
+    font-size: 0.9em;
     z-index: 1071;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(100%);
+    transform: translateY(calc(100% + 1rem));
     transition: all 500ms ease-out;
 
     a {
@@ -1316,6 +1320,9 @@ footer {
     opacity: 1;
     visibility: visible;
     transform: translateY(0%);
+}
+
+.cookiealert.show.delay {
     transition-delay: 1000ms;
 }
 
@@ -1416,8 +1423,10 @@ footer {
     width: 50px;
 }
 
+// 36px keeps the 4:3 height on a whole pixel (27px); 35px gave 26.25px,
+// which left a light line under the flag
 .supported-by-flag .ratio {
-    width: 35px;
+    width: 36px;
 }
 
 /*-----News-----*/
@@ -1814,6 +1823,18 @@ a.info-collapse[aria-expanded="true"]:not(:has(~ a.info-collapse))+.show {
 .fi {
     border-radius: 3px;
     background-size: cover;
+}
+
+// Flag placed inline next to text: sized and centred on the text
+.fi.fi-inline {
+    width: 1.0667em;
+    height: .8em;
+    line-height: 0;
+    vertical-align: -.06em;
+
+    &::before {
+        content: none;
+    }
 }
 
 /*-----Section navigation tiles-----*/
