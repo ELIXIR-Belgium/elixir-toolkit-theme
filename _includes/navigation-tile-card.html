@@ -18,7 +18,7 @@
                 <b>{{tile_page.title}}</b>
             </a>
         </div>
-        {%- assign tile_description = tile_page.description | default: tile_page.summary %}
+        {%- assign tile_description = tile_page.description %}
         {%- if tile_description %}
         <p class="card-text{% if is_section_tile == true %} h-100{% endif %}">{{ tile_description }}</p>
         {%- endif %}

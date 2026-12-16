@@ -21,8 +21,6 @@ This website includes focused examples you can compare while reading this page: 
 
 * **`description`**: One or two sentences about the page. The description is shown under the page title, in section navigation tiles, related page tiles and blog cards, and in the HTML metadata used by search engines and when sharing URLs in chats. Write it as a full sentence, because it is read on its own in all these places. To hide it under the title on all pages, see [`page_description`](configuring_theme#additional-settings). Compare [General page 1](general_page) with [General page 4](general_page_4), which intentionally has no description.
 
-* **`summary`**: Deprecated in favor of `description`; it will be removed in a future major release. When a page still has a `summary`, it is shown under the page title instead of the description, and used wherever a description is missing. Move the text to `description`.
-
 * **`contributors`**: Full names of the people who contributed to the page. Make sure each listed person can be found in `_data/CONTRIBUTORS.yml` if you want to show GitHub IDs and other contact information.
 
 * **`coordinators`**: Full names of the page coordinators. Make sure each listed person can be found in `_data/CONTRIBUTORS.yml` if you want to show GitHub IDs and other contact information. See [General page 5](general_page_5) for contributor and coordinator tabs together.

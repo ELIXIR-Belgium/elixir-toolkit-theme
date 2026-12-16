@@ -7,7 +7,7 @@ title: Search Engine Optimization
 Multiple metadata fields are filled in to improve SEO:
 
 - `title` and `og:title`: The index page gets the site title from `_config.yml`. Other pages use the pattern `page.type: page.title | site.title` when the attributes are present.
-- `description` and `og:description`: The index page gets the site description from `_config.yml`. Other pages look for a description in this order: `page.description`, `page.summary` (deprecated), Markdown content. In all three scenarios, the first 30 words are used.
+- `description` and `og:description`: The index page gets the site description from `_config.yml`. Other pages look for a description in this order: `page.description`, then the Markdown content. In both cases, the first 30 words are used.
 - `keywords`: Created from `page_id` values in `page.related_pages` and the corresponding `page.title` values.
 - `og:image` and `og:logo`: The image file available in `/assets/img/apple-touch-icon.png`. Replace this file if you want your brand logo to appear as a thumbnail when links are shared in chats.
 
