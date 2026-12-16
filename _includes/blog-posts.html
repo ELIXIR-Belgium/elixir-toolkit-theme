@@ -12,6 +12,11 @@
     {%- endfor %}
   </ul>
   {%- else %}
+  <div class="blog-feed d-flex">
+    <a class="btn btn-sm blog-feed-btn rounded-pill d-inline-flex align-items-center gap-2" href="{{ '/feed/blog.xml' | relative_url }}" title="Follow new posts in your feed reader">
+      <i class="icon-rss" aria-hidden="true"></i>Subscribe via RSS
+    </a>
+  </div>
   {%- assign blog_years = blog_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   {%- for year in blog_years %}
   <section class="blog-year-group" data-blog-year="{{ year.name }}">
