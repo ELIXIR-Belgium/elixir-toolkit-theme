@@ -10,20 +10,20 @@ permalink: /
 <h1 align="center">ELIXIR Toolkit Theme </h1>
 </p>
 
-The ELIXIR toolkit theme is a Jekyll theme designed to support easy deployment of documentation websites but also more complex ones that require a central tool table and linking towards ELIXIR resources. 
+The ELIXIR toolkit theme is a Jekyll theme designed to support easy deployment of documentation websites, but also more complex ones that require a central tool table and linking towards ELIXIR resources. 
 
 Its key features:
 - Easy deployment using GitHub Pages or GitHub Actions
 - Advanced content search
 - Create your own look with the many theme variables and support for custom classes
 - Support for a central tools table
-- Integrated attribution for contributors, editors and supporting organizations
+- Integrated attribution for contributors, editors and supporting organisations
 - Page tagging and listing of those tagged pages
-- Linking to ELIXIR resources including Bio.tools, FAIRsharing, FAIR Cookbook, RDMkit, TeSS and DSW
+- Linking to ELIXIR resources including bio.tools, FAIRsharing, FAIR Cookbook, RDMkit, TeSS and DSW
 - Easy side navigation, top navigation and footer management
-- Mobile friendly
+- Mobile-friendly
 - Create website sections with each section having its own sidebar
-- Out of the box search engine optimizations including schema.org attributes and many other metadata attributes
+- Out of the box search engine optimisations including schema.org attributes and many other metadata attributes
 - Web analytics through Matomo, Google Analytics or Plausible
 
 ## Enabling the theme on your Jekyll project
@@ -38,7 +38,7 @@ An exact version is recommended so a website rebuild cannot silently pull a diff
 
 ### Using Ruby Gems (alternative)
 
-Alternatively you can use the Ruby Gem of the theme (needed when using GitLab) by adding an exact version to your Jekyll site's `Gemfile`:
+Alternatively, you can use the Ruby Gem of the theme (needed when using GitLab) by adding an exact version to your Jekyll site's `Gemfile`:
 
 ```ruby
 gem "elixir-toolkit-theme", "7.0.0"
@@ -63,9 +63,9 @@ theme: elixir-toolkit-theme
 
 ### Via GitHub Pages
 
-This is the quickest way to deploy the elixir-toolkit-theme, but gives less flexibility and does not allow you to make use of the new way of tagging tools. Visit the [GitHub documentation](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/) to find out more about how to setup GitHub pages. 
+This is the quickest way to deploy the elixir-toolkit-theme, but gives less flexibility and does not allow you to make use of the new way of tagging tools. Visit the [GitHub documentation](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/) to find out more about how to set up GitHub Pages. 
 
-NOTE: This way of deploying does not support the tool-tag in the text of the markdown file to tag tools and resources.
+NOTE: This way of deploying does not support the tool-tag in the text of the Markdown file to tag tools and resources.
 
 ### Via GitLab Pages
 
@@ -95,7 +95,7 @@ pages:
 
 ### Locally using Jekyll
 
-1. If not already present on your machine, install **ruby**. 
+1. If not already present on your machine, install **Ruby**. 
 
 1. Install Jekyll
 
@@ -122,7 +122,7 @@ pages:
     ```
     JEKYLL_ENV=production PAGES_REPO_NWO='USER_OR_ORGANISATION/REPO_NAME' bundle exec jekyll serve --baseurl ""
     ```
-Where `USER_OR_ORGANISATION/REPO_NAME` is the GitHub USER_OR_ORGANISATION/REPO_NAME (to be found in the url).
+Where `USER_OR_ORGANISATION/REPO_NAME` is the GitHub USER_OR_ORGANISATION/REPO_NAME (to be found in the URL).
 
 1. To preview your site, in your web browser, navigate to `http://localhost:4000`.
    
@@ -137,11 +137,11 @@ If not already installed on your machine, install Docker. From the root of the `
 docker run -it --rm -p [::1]:4000:4000 -v $PWD:/srv/jekyll jekyll/jekyll:latest /bin/bash -c "chmod a+w /srv/jekyll/Gemfile.lock && chmod 777 /srv/jekyll && bundle install && bundle exec jekyll serve --host 0.0.0.0"
 ```
 
-This will start the docker container and serve the website locally. Make sure the `.\_site` is not yet created to avoid permission errors.
+This will start the Docker container and serve the website locally. Make sure the `.\_site` is not yet created to avoid permission errors.
 
 ## This theme is known to be used in
 
-- [RDMkit](https://rdmkit.elixir-europe.org/) (CONVERGE)
+- [RDMkit](https://rdmkit.elixir-europe.org/) (ELIXIR Europe)
 - [WorkflowHub](https://about.workflowhub.eu/) (EOSC-life project)
 - [RO-crate](https://www.researchobject.org/ro-crate/) (EOSC)
 - [GPG RO-Crate Profile](https://uoa-eresearch.github.io/GPG-ro-crate-profile/) (University of Auckland eResearch)
@@ -178,7 +178,7 @@ This will start the docker container and serve the website locally. Make sure th
 
 ## Dependencies
 
-This theme would not be possible without following open source projects:
+This theme would not be possible without the following open source projects:
 
 - [elixir-toolkit-theme-plugins](https://github.com/ELIXIR-Belgium/elixir-toolkit-theme-plugins) - Companion Jekyll plugins providing the `tool` tag and the data behind the tools and resources tables
 - [Bootstrap5](https://github.com/twbs/bootstrap) - As main CSS framework
@@ -195,7 +195,7 @@ This theme would not be possible without following open source projects:
 
 ## Attribution
 
-If you like our work, you can add following badge to the readme of your project:
+If you like our work, you can add the following badge to the README of your project:
 ```
 [![theme badge](https://img.shields.io/badge/ELIXIR%20toolkit%20theme-jekyll-blue?color=0d6efd)](https://github.com/ELIXIR-Belgium/elixir-toolkit-theme)
 ```
