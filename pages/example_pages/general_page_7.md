@@ -2,7 +2,7 @@
 title: General page 7
 type: Example_pages
 coordinators: [Bert Droesbeke]
-description: shows citation metadata and custom GitHub links for a data-backed page
+description: Shows citation metadata and custom GitHub links for a data-backed page.
 page_id: gp7
 page_citation: true
 github:

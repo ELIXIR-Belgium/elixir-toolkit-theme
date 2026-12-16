@@ -5,7 +5,7 @@ contributors: [Bert Droesbeke, Long Example Contributor , Example Contributor, E
 coordinators: [Bert Droesbeke] 
 editors: [Bert Droesbeke] 
 page_citation: true
-description: showcases a fully annotated page with contributors, support logos, citations and linked guidance
+description: A feature-rich example page used to check the metadata panel, generated citation, more information sections and related page tiles.
 page_id: gp1
 supported_by: [ELIXIR Europe, BE, SE]
 faircookbook:
@@ -37,7 +37,6 @@ training:
     url: https://zenodo.org/
   - name: ELIXIR Toolkit Theme repository
     url: https://github.com/ELIXIR-Belgium/elixir-toolkit-theme/
-summary: A feature-rich example page used to check the metadata panel, generated citation, more information sections and related page tiles.
 related_pages: 
     Example_pages: [gp2, gp3]
 ---

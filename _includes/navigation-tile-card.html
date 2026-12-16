@@ -18,8 +18,9 @@
                 <b>{{tile_page.title}}</b>
             </a>
         </div>
-        {%- if tile_page.description %}
-        <p class="card-text{% if is_section_tile == true %} h-100{% endif %}">{{ tile_page.description}}</p>
+        {%- assign tile_description = tile_page.description %}
+        {%- if tile_description %}
+        <p class="card-text{% if is_section_tile == true %} h-100{% endif %}">{{ tile_description }}</p>
         {%- endif %}
         {%- if is_section_tile == true and tile_supported_by.size > 0 %}
         {%- assign pageaffil = tile_supported_by | sort %}

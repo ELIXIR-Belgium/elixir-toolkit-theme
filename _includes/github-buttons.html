@@ -26,7 +26,7 @@
     {%- endunless %}
     {%- if show_copy_page_button %}
     <span class="d-inline-flex copy-page">
-        <button type="button" class="btn btn-sm btn-icon-round rounded-circle p-0 d-inline-flex align-items-center justify-content-center copy-page-markdown" data-bs-toggle="tooltip" title="Copy page as Markdown" aria-label="Copy page as Markdown" data-page-title="{{ page.title | escape }}" data-page-description="{{ page.description | default: page.summary | strip_html | normalize_whitespace | escape }}" data-page-url="{{ page.url | absolute_url }}">
+        <button type="button" class="btn btn-sm btn-icon-round rounded-circle p-0 d-inline-flex align-items-center justify-content-center copy-page-markdown" data-bs-toggle="tooltip" title="Copy page as Markdown" aria-label="Copy page as Markdown" data-page-title="{{ page.title | escape }}" data-page-description="{{ page.description | strip_html | normalize_whitespace | escape }}" data-page-url="{{ page.url | absolute_url }}">
             <i class="icon-copy" aria-hidden="true"></i>
         </button>
         <span class="visually-hidden copy-page-status" role="status"></span>
