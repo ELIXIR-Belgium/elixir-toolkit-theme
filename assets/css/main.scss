@@ -879,16 +879,24 @@ header .navbar {
 
 /*-----Summary under page title-----*/
 
-.summary {
-    font-size: 16px;
-    color: $gray-600;
-    margin: 20px 0px 20px 0px;
-    border-left: 5px solid $primary;
-    padding-left: 10px;
-}
+/*-----Lead under the page title (description)-----*/
 
-.summary:before {
-    font-weight: bold;
+.page-lead {
+    color: $gray-700;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 2.25rem;
+
+    // Short accent line that closes the introduction
+    &::after {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 3px;
+        margin-top: 1.1rem;
+        border-radius: 3px;
+        background: $primary;
+    }
 }
 
 /*-----TOC-----*/
@@ -1679,13 +1687,6 @@ li.past_event,
         text-align: center;
         vertical-align: 0;
     }
-}
-
-.blog-post-lead {
-    color: $gray-600;
-    font-size: 1.15rem;
-    line-height: 1.6;
-    max-width: 44em;
 }
 
 /*-----Blog post navigation-----*/

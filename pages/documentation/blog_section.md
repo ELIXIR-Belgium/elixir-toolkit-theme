@@ -1,6 +1,6 @@
 ---
 title: Blog section
-summary: How to enable the blog, and how the overview page and the blog sidebar are generated.
+description: How to enable the blog, and how the overview page and the blog sidebar are generated.
 ---
 
 The blog is a [Jekyll collection](https://jekyllrb.com/docs/collections/) of posts stored as Markdown files in the `_blog` folder, named `yyyy-mm-dd-title-of-your-post.md`. The date in the filename is the publication date of the post. Both the blog overview page and the blog sidebar are generated from that collection, grouped per year, so adding a post is the only thing you have to do to publish it. Have a look at the [example Blog page](blog) to see the result.

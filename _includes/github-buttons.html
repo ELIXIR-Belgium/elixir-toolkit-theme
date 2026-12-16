@@ -1,12 +1,14 @@
 {%- assign show_github_edit_button = site.theme_variables.github_buttons.edit_me %}
 {%- assign show_github_history_button = site.theme_variables.github_buttons.history %}
 {%- assign show_github_open_issue_button = site.theme_variables.github_buttons.open_issue %}
-{%- unless show_github_edit_button and show_github_history_button and show_github_open_issue_button == false %}
+{%- assign show_copy_page_button = false %}
+{%- if site.theme_variables.copy_page != false %}{%- assign show_copy_page_button = true %}{%- endif %}
+{%- assign repo_url = page.github.repository_url | default: site.github.repository_url %}
+{%- assign repo_branch = page.github.branch | default: site.github.source.branch %}
+{%- assign file_path = page.github.file_path | default: page.path %}
+{%- unless show_github_edit_button == false and show_github_history_button == false and show_github_open_issue_button == false and show_copy_page_button == false %}
 <div id="edit-me" class="d-inline-flex align-items-center align-middle ms-2">
     {%- unless show_github_edit_button == false %}
-    {%- assign repo_url = page.github.repository_url | default: site.github.repository_url %}
-    {%- assign repo_branch = page.github.branch | default: site.github.source.branch %}
-    {%- assign file_path = page.github.file_path | default: page.path %}
     <a role="button" data-bs-toggle="tooltip"
         title="Propose changes to the content of this page on {{site.theme_variables.git_host | default: 'GitHub' }}"
         href="{{repo_url}}/blob/{{repo_branch}}/{{file_path}}" class="btn btn-sm btn-icon-round rounded-circle p-0 d-inline-flex align-items-center justify-content-center"><i
@@ -22,5 +24,13 @@
         href="{{repo_url}}/commits/{{repo_branch}}/{{file_path}}" class="btn btn-sm btn-icon-round rounded-circle p-0 d-inline-flex align-items-center justify-content-center"><i
             class="icon-history"></i></a>
     {%- endunless %}
+    {%- if show_copy_page_button %}
+    <span class="d-inline-flex copy-page">
+        <button type="button" class="btn btn-sm btn-icon-round rounded-circle p-0 d-inline-flex align-items-center justify-content-center copy-page-markdown" data-bs-toggle="tooltip" title="Copy page as Markdown" aria-label="Copy page as Markdown" data-page-title="{{ page.title | escape }}" data-page-description="{{ page.description | strip_html | normalize_whitespace | escape }}" data-page-url="{{ page.url | absolute_url }}">
+            <i class="icon-copy" aria-hidden="true"></i>
+        </button>
+        <span class="visually-hidden copy-page-status" role="status"></span>
+    </span>
+    {%- endif %}
 </div>
 {%- endunless %}

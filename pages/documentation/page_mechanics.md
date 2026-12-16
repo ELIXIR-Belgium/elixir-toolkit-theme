@@ -19,9 +19,7 @@ This website includes focused examples you can compare while reading this page: 
 
 * **`title`**: Page title. This becomes the H1 title and replaces a top-level `#` heading in Markdown.
 
-* **`summary`**: Short summary displayed under the page title. See [General page 1](general_page) for a page with a visible summary.
-
-* **`description`**: Short sentence about the page. This sentence is shown in section navigation tiles, related page tiles and the HTML metadata tag used when sharing URLs in chats. Compare [General page 1](general_page) with [General page 4](general_page_4), which intentionally has no description.
+* **`description`**: One or two sentences about the page. The description is shown under the page title, in section navigation tiles, related page tiles and blog cards, and in the HTML metadata used by search engines and when sharing URLs in chats. Write it as a full sentence, because it is read on its own in all these places. To hide it under the title on all pages, see [`page_description`](configuring_theme#additional-settings). Compare [General page 1](general_page) with [General page 4](general_page_4), which intentionally has no description.
 
 * **`contributors`**: Full names of the people who contributed to the page. Make sure each listed person can be found in `_data/CONTRIBUTORS.yml` if you want to show GitHub IDs and other contact information.
 
@@ -44,6 +42,8 @@ This website includes focused examples you can compare while reading this page: 
 * **`page_id`**: Unique identifier used to list related pages or tag tools in `tool_and_resource_list.yml`. It is usually a shortened version of the page name or title. Do not use hyphens if you want to use the tools and resources table. See [List of page IDs](list_page_ids) for a generated overview of page IDs in this website.
 
 * **`page_img`**: Image representing the page, corresponding to a filename in the `images` directory. This image appears next to the page title and in section navigation tiles. Example: `infrastructures/ELIXIR_BELGIUM_white_background.svg`. See [General page 2](general_page_2) and [General page 4](general_page_4) for page images.
+
+* **`page_img_alt`**: Alternative text for `page_img`. This is used to fill in the page image's `alt` attribute. Leave blank or unset for decorative images. Examples: [General page 2](general_page_2) with alternative text used, and [General page 4](general_page_4) which doesn't use this attribute.
 
 * **`datatable`**: Activate pagination, sorting and searching in tables. See [All training](all_trainings) and [Tools and resources table](resource_table) for table pages with this enabled.
 

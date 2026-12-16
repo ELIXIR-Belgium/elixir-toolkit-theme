@@ -3,7 +3,7 @@ title: General page 6
 type: Example_pages
 contributors: [Bert Droesbeke, Long Example Contributor , Example Contributor, Example Contributor2, Example Contributor3]
 coordinators: [Bert Droesbeke] 
-description: shows a general page layout without the sidebar
+description: Shows a general page layout without the sidebar.
 sidebar: false
 page_id: gp6
 related_pages: 
