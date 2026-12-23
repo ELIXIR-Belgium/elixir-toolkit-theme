@@ -4,6 +4,8 @@ permalink: feed/news.xml
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <!--This is an Atom feed of the news items in _data/news.yml, built like the blog feed in this folder.
+It only lists news items when theme_variables.news_feed is true in _config.yml: a site that uses this theme
+as remote theme and has no news of its own would otherwise publish the example news of the theme.
 News items have no page of their own, so:
 * an entry links to its pull request when linked_pr is set, and to the homepage otherwise
 * the id of an entry is derived from its date and name
@@ -38,7 +40,7 @@ News items have no page of their own, so:
   </author>
 
   {% assign news = "" | split: "" %}
-  {% if site.data.news %}
+  {% if site.theme_variables.news_feed == true and site.data.news %}
     {% assign news = site.data.news | sort: "date" | reverse %}
   {% endif %}
   {% assign home_url = '/' | absolute_url %}

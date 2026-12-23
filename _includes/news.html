@@ -2,6 +2,7 @@
   {%- if include.title == true %}
   <h2>What's new?</h2>
   {%- endif %}
+  {%- if site.theme_variables.news_feed == true %}
   {%- unless include.rss == false or include.limit or include.caption == true %}
   <div class="news-feed d-flex">
     <a class="btn btn-sm bg-light hover-primary rounded-pill d-inline-flex align-items-center gap-2" href="{{ '/feed/news.xml' | relative_url }}" title="Follow news in your feed reader">
@@ -9,6 +10,7 @@
     </a>
   </div>
   {%- endunless %}
+  {%- endif %}
   {%- assign news = site.data.news | sort: "date" %}
   {%- assign count = 0 %}
   <ul class="news-timeline list-unstyled my-3">

@@ -129,7 +129,7 @@
     {%- if site.blog and site.blog.size > 0 %}
     <link type="application/atom+xml" rel="alternate" href="{{ '/feed/blog.xml' | absolute_url }}" title="{{ site.title }} | Blog">
     {%- endif %}
-    {%- if site.data.news and site.data.news.size > 0 %}
+    {%- if site.theme_variables.news_feed == true %}
     <link type="application/atom+xml" rel="alternate" href="{{ '/feed/news.xml' | absolute_url }}" title="{{ site.title }} | News">
     {%- endif %}
 </head>
