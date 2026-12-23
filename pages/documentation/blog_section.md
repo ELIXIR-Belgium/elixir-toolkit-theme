@@ -82,6 +82,7 @@ This renders as:
 | `limit` | Only show this number of most recent posts, without year headings. |
 | `caption` | Set to `true` to show a link to the blog overview page below the list. |
 | `caption_url` | URL of the blog overview page. Defaults to the `title_url` in `_data/sidebars/blog.yml`. |
+| `rss` | Set to `false` to hide the "Subscribe via RSS" button on the full overview. The button is never shown when `limit` is set. |
 
 To show only the latest post, without a link to the overview page, use:
 

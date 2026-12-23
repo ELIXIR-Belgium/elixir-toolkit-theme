@@ -1611,19 +1611,6 @@ li.past_event,
     margin-bottom: -$spacer * 1.5;
 }
 
-.blog-feed-btn {
-    /*-----Same soft look as the arrows on the navigation tiles-----*/
-    border: 0;
-    background-color: $nav-card-arrow-bg;
-    color: $nav-card-arrow-color;
-
-    &:hover,
-    &:focus-visible {
-        background-color: $nav-card-arrow-bg-hover;
-        color: $nav-card-arrow-color-hover;
-    }
-}
-
 #main .blog-year-heading {
     display: flex;
     align-items: center;
