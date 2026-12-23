@@ -78,6 +78,7 @@ plugins:
   - webrick
 
 theme_variables:
+  # news_feed: false
   # git_host: GitHub
   # back_to_top: true
   # dev-info-banner: false
