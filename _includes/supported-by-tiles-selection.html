@@ -1,4 +1,5 @@
-{%- assign alllogos = site.data.supported_by %}
+{%- assign empty_list = "" | split: "" %}
+{%- assign alllogos = site.data.supported_by | default: empty_list %}
 <div class="supported-by-tiles row row-cols-2 row-cols-sm-3 row-cols-md-4 g-4 my-3">
   {%- assign filtered_logos = alllogos %}
   {%- if include.type %}
