@@ -125,4 +125,8 @@
     {% include schemasorg.html %}
     <!-- Analytics and cookie consent -->
     {% include analytics.html %}
+    <!-- RSS/Atom feeds -->
+    {%- if site.blog and site.blog.size > 0 %}
+    <link type="application/atom+xml" rel="alternate" href="{{ '/feed/blog.xml' | absolute_url }}" title="{{ site.title }} | Blog">
+    {%- endif %}
 </head>
