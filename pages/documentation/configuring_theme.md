@@ -105,6 +105,7 @@ theme_variables:
     - url to a font
   breadcrumb: false
   page_description: true
+  news_feed: false
 ```
 
 More detailed information about these settings can be found here:
@@ -147,3 +148,4 @@ More detailed information about these settings can be found here:
 * **`fonts`**: List URLs to Google Fonts or other custom fonts for your website.
 * **`page_description`**: Show the page `description` under the title of every page. Set it to `false` when your descriptions are written for navigation tiles and do not read well on their own. Blog posts always show their description. Default: *true*
 * **`breadcrumb`**: Adds a breadcrumb above the title of every page. The breadcrumb will always represent the URL pattern and works best in combination with [permalink style](https://jekyllrb.com/docs/permalinks/#built-in-formats) *pretty*. Default: *false*
+* **`news_feed`**: Publish the news items of `_data/news.yml` as an Atom feed at `/feed/news.xml`, announce it on every page and show a "Subscribe via RSS" button on the [news timeline](news). Default: *false*
