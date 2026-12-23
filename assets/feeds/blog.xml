@@ -7,12 +7,11 @@ permalink: feed/blog.xml
 Changes from that source:
 * how the title is set
 * removed if/else statements that could adapt the feed according to tags and categories (we don't need this)
+* removed the optional XSLT stylesheet
+* lists all posts instead of the most recent ones
 * added a check that hides posts dated in the future
 * uses ETT contributors properties rather than the default author properties
 -->
-{% if page.xsl %}
-  <?xml-stylesheet type="text/xml" href="{{ '/feed.xslt.xml' | absolute_url }}"?>
-{% endif %}
 <feed xmlns="http://www.w3.org/2005/Atom" {% if site.lang %}xml:lang="{{ site.lang }}"{% endif %}>
   <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
   <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
@@ -22,7 +21,7 @@ Changes from that source:
 
   {% if page.title %}
     <title type="html">{{ page.title | xml_escape }}</title>
-  {% else if site.title %}
+  {% elsif site.title %}
     <title type="html">{{ site.title | xml_escape }} | Blog</title>
   {% endif %}
 
@@ -45,11 +44,10 @@ Changes from that source:
   {% endif %}
 
   {%- assign posts = site.blog | sort: "date" | reverse %}
-  {% assign posts_limit = site.feed.posts_limit | default: 10 %}
-  {% assign current_date = "now" | date: '%s' | integer %}
-  {% for post in posts limit: posts_limit %}
+  {% assign current_date = "now" | date: '%s' | plus: 0 %}
+  {% for post in posts %}
     {% unless site.future %}
-      {% assign post_date = post.date | date: '%s' | integer %}
+      {% assign post_date = post.date | date: '%s' | plus: 0 %}
       {% if post_date > current_date %}
         {% continue %}
       {% endif %}
@@ -70,18 +68,13 @@ Changes from that source:
 
       {% assign post_authors = post.contributors | default: site.author %}
       {% for post_author in post_authors %}
-        {% assign post_author = site.data.contributors[post_author] | default: post_author %}
-        {% assign post_author_email = post_author.email | default: nil %}
-        {% assign post_author_uri = post_author.orcid | default: nil %}
         {% assign post_author_name = post_author.name | default: post_author %}
+        {% assign post_author_orcid = site.data.CONTRIBUTORS[post_author_name].orcid %}
 
         <author>
             <name>{{ post_author_name | default: "" | xml_escape }}</name>
-          {% if post_author_email %}
-            <email>{{ post_author_email | xml_escape }}</email>
-          {% endif %}
-          {% if post_author_uri %}
-            <uri>{{ post_author_uri | xml_escape }}</uri>
+          {% if post_author_orcid %}
+            <uri>https://orcid.org/{{ post_author_orcid | xml_escape }}</uri>
           {% endif %}
         </author>
       {% endfor %}

@@ -96,6 +96,17 @@ This renders as:
 
 {% include blog-posts.html limit=1 %}
 
+## RSS feed
+
+All blog posts are also published as an Atom feed at `/feed/blog.xml`, so readers can follow the blog in a feed reader. When the site has blog posts, every page announces the feed to feed readers, and the blog overview page shows a "Subscribe via RSS" button.
+
+An entry in the feed holds the title, publication date, contributors, description and full content of a post. To leave out the content and only share the description, add this to `_config.yml`:
+
+```yaml
+feed:
+  excerpt_only: true
+```
+
 ## Creating a post
 
 See [Writing a blog post - template]({% link _blog/2026-08-18-writing-blog-posts.md %}).
