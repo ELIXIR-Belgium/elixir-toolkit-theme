@@ -174,6 +174,8 @@ This will start the Docker container and serve the website locally. Make sure th
 - [Knowledge Hub](https://knowledge.lnds.lu/) (Luxembourg National Data Service (LNDS))
 - [ELIXIR-ELITMa](https://elixir-europe-training.github.io/ELIXIR-ELITMa/) (ELIXIR Training platform)
 - [ELIXIR-GOBLET Train-the-Trainer](https://elixir-europe-training.github.io/ELIXIR-TrP-GOBLET-Train-the-Trainer/) (ELIXIR Training platform)
+- [TeSS Platform](https://elixirtess.github.io/platform/) (ELIXIR TeSS)
+- [Bioconductor into TeSS and Beyond (BITS)](https://elixirtess.github.io/bits/) (ELIXIR TeSS)
 - Want your instance here? [Open an issue](https://github.com/ELIXIR-Belgium/elixir-toolkit-theme/issues)
 
 ## Dependencies
