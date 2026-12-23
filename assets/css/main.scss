@@ -1606,6 +1606,11 @@ li.past_event,
     gap: $spacer * 2.5;
 }
 
+.blog-feed {
+    /*-----Keep the button close to the first year instead of a full grid gap-----*/
+    margin-bottom: -$spacer * 1.5;
+}
+
 #main .blog-year-heading {
     display: flex;
     align-items: center;

@@ -46,7 +46,7 @@ sidebar: blog
 toc: false
 ---
 
-{% include blog_posts.html %}
+{% include blog-posts.html %}
 ```
 {% endraw %}
 
@@ -69,31 +69,43 @@ To show the most recent posts on another page, for example the homepage, include
 
 {% raw %}
 ```liquid
-{% include blog_posts.html limit=3 caption=true %}
+{% include blog-posts.html limit=3 caption=true %}
 ```
 {% endraw %}
 
 This renders as:
 
-{% include blog_posts.html limit=3 caption=true %}
+{% include blog-posts.html limit=3 caption=true %}
 
 | Parameter | Description |
 |---|---|
 | `limit` | Only show this number of most recent posts, without year headings. |
 | `caption` | Set to `true` to show a link to the blog overview page below the list. |
 | `caption_url` | URL of the blog overview page. Defaults to the `title_url` in `_data/sidebars/blog.yml`. |
+| `rss` | Set to `false` to hide the "Subscribe via RSS" button on the full overview. The button is never shown when `limit` is set. |
 
 To show only the latest post, without a link to the overview page, use:
 
 {% raw %}
 ```liquid
-{% include blog_posts.html limit=1 %}
+{% include blog-posts.html limit=1 %}
 ```
 {% endraw %}
 
 This renders as:
 
-{% include blog_posts.html limit=1 %}
+{% include blog-posts.html limit=1 %}
+
+## RSS feed
+
+All blog posts are also published as an Atom feed at `/feed/blog.xml`, so readers can follow the blog in a feed reader. When the site has blog posts, every page announces the feed to feed readers, and the blog overview page shows a "Subscribe via RSS" button.
+
+An entry in the feed holds the title, publication date, contributors, description and full content of a post. To leave out the content and only share the description, add this to `_config.yml`:
+
+```yaml
+feed:
+  excerpt_only: true
+```
 
 ## Creating a post
 
