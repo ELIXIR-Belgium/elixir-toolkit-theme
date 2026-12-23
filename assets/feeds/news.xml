@@ -37,7 +37,10 @@ News items have no page of their own, so:
     {% endif %}
   </author>
 
-  {%- assign news = site.data.news | sort: "date" | reverse %}
+  {% assign news = "" | split: "" %}
+  {% if site.data.news %}
+    {% assign news = site.data.news | sort: "date" | reverse %}
+  {% endif %}
   {% assign home_url = '/' | absolute_url %}
   {% assign feed_url = page.url | absolute_url %}
   {% for item in news %}

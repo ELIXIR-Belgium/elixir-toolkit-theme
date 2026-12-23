@@ -43,7 +43,10 @@ Changes from that source:
     </author>
   {% endif %}
 
-  {%- assign posts = site.blog | sort: "date" | reverse %}
+  {% assign posts = "" | split: "" %}
+  {% if site.blog %}
+    {% assign posts = site.blog | sort: "date" | reverse %}
+  {% endif %}
   {% assign current_date = "now" | date: '%s' | plus: 0 %}
   {% for post in posts %}
     {% unless site.future %}
