@@ -1,0 +1,63 @@
+---
+layout: none
+permalink: feed/news.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<!--This is an Atom feed of the news items in _data/news.yml, built like the blog feed in this folder.
+News items have no page of their own, so:
+* an entry links to its pull request when linked_pr is set, and to the homepage otherwise
+* the id of an entry is derived from its date and name
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" {% if site.lang %}xml:lang="{{ site.lang }}"{% endif %}>
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" {% if site.lang %}hreflang="{{ site.lang }}" {% endif %}/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+
+  {% if page.title %}
+    <title type="html">{{ page.title | xml_escape }}</title>
+  {% elsif site.title %}
+    <title type="html">{{ site.title | xml_escape }} | News</title>
+  {% endif %}
+
+  {% if site.description %}
+    <subtitle>{{ site.description | xml_escape }}</subtitle>
+  {% endif %}
+
+  <icon>{{ '/assets/img/favicon.ico' | absolute_url }}</icon>
+
+  <author>
+      <name>{{ site.author.name | default: site.author | default: site.title | xml_escape }}</name>
+    {% if site.author.email %}
+      <email>{{ site.author.email | xml_escape }}</email>
+    {% endif %}
+    {% if site.author.uri %}
+      <uri>{{ site.author.uri | xml_escape }}</uri>
+    {% endif %}
+  </author>
+
+  {%- assign news = site.data.news | sort: "date" | reverse %}
+  {% assign home_url = '/' | absolute_url %}
+  {% assign feed_url = page.url | absolute_url %}
+  {% for item in news %}
+    {% assign item_title = item.name | normalize_whitespace | xml_escape %}
+    {% assign item_date = item.date | default: site.time %}
+    {% if item.linked_pr %}
+      {% assign item_url = site.github.repository_url | append: '/pull/' | append: item.linked_pr %}
+    {% else %}
+      {% assign item_url = home_url %}
+    {% endif %}
+
+    <entry>
+      <title>{{ item_title }}</title>
+      <link href="{{ item_url | xml_escape }}" rel="alternate" type="text/html" title="{{ item_title }}" />
+      <published>{{ item_date | date_to_xmlschema }}</published>
+      <updated>{{ item_date | date_to_xmlschema }}</updated>
+      <id>{{ feed_url | xml_escape }}#{{ item.date | date: '%Y-%m-%d' }}-{{ item.name | slugify }}</id>
+      {% if item.description %}
+        <content type="html" xml:base="{{ home_url | xml_escape }}"><![CDATA[{{ item.description | markdownify | strip }}]]></content>
+      {% endif %}
+    </entry>
+  {% endfor %}
+</feed>
