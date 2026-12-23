@@ -11,7 +11,8 @@
   </div>
   {%- endunless %}
   {%- endif %}
-  {%- assign news = site.data.news | sort: "date" %}
+  {%- assign empty_list = "" | split: "" %}
+  {%- assign news = site.data.news | default: empty_list | sort: "date" %}
   {%- assign count = 0 %}
   <ul class="news-timeline list-unstyled my-3">
     {%- for new in news reversed%}

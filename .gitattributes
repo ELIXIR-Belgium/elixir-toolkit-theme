@@ -1,0 +1,6 @@
+# The example data of this website must not end up in websites that use this theme as remote theme.
+# jekyll-remote-theme downloads the archive that GitHub generates for a release or branch,
+# and files marked with export-ignore are left out of that archive.
+# Only countries.yml is part of the theme itself, like in the gem (see elixir-toolkit-theme.gemspec).
+/_data/** export-ignore
+/_data/countries.yml -export-ignore

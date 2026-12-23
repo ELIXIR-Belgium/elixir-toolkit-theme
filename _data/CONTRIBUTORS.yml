@@ -10,15 +10,28 @@
 #    affiliation: affiliation or ["affiliation 1", "affiliation 2"]
 #    image_url: absolute path to image (default image from github)
 
-# Bert Droesbeke:
-#     git: bedroesb
-#     email: bert.droesbeke@vib.be
-#     orcid: 0000-0003-0522-5674
-#     role: editor
-#     affiliation: ["VIB Data Core", "ELIXIR-BE"]
-# Short Example Contributor:
-#     affiliation: Affiliation 
-# Long Example Contributor:
-#     role: role
-#     image_url: images/infrastructures/ELIXIR_BELGIUM_white_background.svg
-#     affiliation: Very long affiliation + Very long institute
+Bert Droesbeke:
+    git: bedroesb
+    email: bert.droesbeke@vib.be
+    orcid: 0000-0003-0522-5674
+    role: editor
+    affiliation: ["VIB Data Core", "ELIXIR-BE"]
+
+# The contributors below are fictional. Together they show the possible combinations of metadata.
+# "Example Contributor3" is used on the example pages but is deliberately not listed here:
+# a contributor without metadata is shown with initials as avatar.
+Example Contributor:
+    git: octocat
+    email: example.contributor@example.org
+    orcid: 0000-0002-1825-0097
+    role: contributor
+    affiliation: Example University
+Example Contributor2:
+    email: example.contributor2@example.org
+    affiliation: ["Example Institute", "ELIXIR-XX"]
+Short Example Contributor:
+    affiliation: Example Lab
+Long Example Contributor:
+    role: coordinator
+    image_url: images/infrastructures/ELIXIR_BELGIUM_white_background.svg
+    affiliation: Institute for Research Data Management, Example University of Science and Technology
